@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portal interativo de programação para alunos do Prof. Djalma" />
+  <meta name="author" content="Prof. Djalma" />
+  <title>Portal Interativo de Programação | Prof. Djalma</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="hero" id="inicio">
+    <nav class="navbar">
+      <a class="brand" href="#inicio"><span class="brand-icon">{ }</span> Portal do Aluno</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#trilhas">Trilhas</a>
+        <a href="#laboratorio">Laboratório</a>
+        <a href="#desafios">Desafios</a>
+        <a href="#mural">Mural</a>
+        <a href="#professor">Professor</a>
+      </div>
+    </nav>
+
+    <section class="hero-content">
+      <div>
+        <p class="eyebrow">Ambiente gamificado de aprendizagem</p>
+        <h1>Aprenda programação praticando, errando, corrigindo e evoluindo.</h1>
+        <p class="hero-text">Um portal interativo para seus alunos estudarem pseudolinguagem, lógica, C# e Java com desafios, XP, ranking local, mural de dúvidas e laboratório de código.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#laboratorio">Começar prática</a>
+          <a class="btn secondary" href="#desafios">Ver desafios</a>
+        </div>
+      </div>
+      <aside class="student-card" aria-label="Painel rápido do aluno">
+        <span class="status-dot"></span>
+        <h2>Meu progresso</h2>
+        <div class="xp-line"><strong id="xpTotal">0</strong><span>XP</span></div>
+        <div class="progress-wrap"><div id="progressBar"></div></div>
+        <p id="levelText">Nível 1 · Iniciante</p>
+        <button class="btn ghost" id="resetProgress">Reiniciar progresso</button>
+      </aside>
+    </section>
+  </header>
+
+  <main>
+    <section class="section stats" aria-label="Resumo do portal">
+      <article><strong>4</strong><span>trilhas de estudo</span></article>
+      <article><strong>8</strong><span>desafios práticos</span></article>
+      <article><strong>1</strong><span>laboratório de pseudocódigo</span></article>
+      <article><strong>100%</strong><span>sem backend obrigatório</span></article>
+    </section>
+
+    <section class="section" id="trilhas">
+      <div class="section-heading">
+        <p class="eyebrow">Trilhas de aprendizagem</p>
+        <h2>Escolha o caminho da aula</h2>
+        <p>Os cards abaixo ajudam o aluno a saber por onde começar e permitem registrar conclusão para ganhar XP.</p>
+      </div>
+      <div class="track-grid" id="trackGrid"></div>
+    </section>
+
+    <section class="section lab-section" id="laboratorio">
+      <div class="section-heading">
+        <p class="eyebrow">Laboratório prático</p>
+        <h2>Editor de pseudolinguagem</h2>
+        <p>O aluno pode editar o algoritmo, executar e observar a saída imediatamente.</p>
+      </div>
+      <div class="lab-layout">
+        <div class="editor-card">
+          <div class="editor-header"><span>algoritmo.pseudo</span><button id="loadExample">Carregar exemplo</button></div>
+          <textarea id="codeEditor" spellcheck="false">ALGORITMO "BoasVindas"
+VAR
+   nome : CARACTERE
+   idade : INTEIRO
+INÍCIO
+   nome <- "Aluno SENAI"
+   idade <- 16
+   ESCREVA("Olá, ", nome)
+   ESCREVA("Idade: ", idade)
+   ESCREVA("Continue praticando lógica!")
+FIM</textarea>
+          <div class="editor-actions">
+            <button class="btn primary" id="runCode">Executar</button>
+            <button class="btn secondary" id="clearOutput">Limpar saída</button>
+          </div>
+        </div>
+        <div class="output-card">
+          <h3>Saída do programa</h3>
+          <pre id="output">Clique em executar para ver o resultado.</pre>
+          <div class="tip-box"><strong>Dica:</strong> use ESCREVA("texto", variavel) e atribuições com &lt;-.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="desafios">
+      <div class="section-heading">
+        <p class="eyebrow">Missões gamificadas</p>
+        <h2>Desafios para interação dos alunos</h2>
+        <p>Cada desafio concluído libera XP e atualiza o ranking local do navegador.</p>
+      </div>
+      <div class="challenge-toolbar">
+        <input id="studentName" type="text" placeholder="Nome do aluno" maxlength="40" />
+        <button class="btn primary" id="saveStudent">Salvar aluno</button>
+      </div>
+      <div class="challenge-grid" id="challengeGrid"></div>
+    </section>
+
+    <section class="section split" id="mural">
+      <div class="panel">
+        <div class="section-heading compact">
+          <p class="eyebrow">Mural colaborativo</p>
+          <h2>Dúvidas e descobertas</h2>
+          <p>Espaço local para o aluno registrar dúvidas, ideias e aprendizados da aula.</p>
+        </div>
+        <form id="postForm" class="post-form">
+          <input id="postTitle" placeholder="Título da dúvida ou descoberta" required />
+          <textarea id="postText" placeholder="Escreva aqui sua dúvida, observação ou solução encontrada..." required></textarea>
+          <button class="btn primary" type="submit">Publicar no mural</button>
+        </form>
+        <div id="posts" class="posts"></div>
+      </div>
+
+      <aside class="panel ranking-panel">
+        <div class="section-heading compact">
+          <p class="eyebrow">Ranking local</p>
+          <h2>Participação</h2>
+        </div>
+        <ol id="ranking" class="ranking"></ol>
+      </aside>
+    </section>
+
+    <section class="section professor" id="professor">
+      <div class="section-heading">
+        <p class="eyebrow">Área do professor</p>
+        <h2>Recursos para conduzir a aula</h2>
+        <p>Use este portal como atividade prática, recuperação, laboratório guiado ou apoio para aula invertida.</p>
+      </div>
+      <div class="teacher-grid">
+        <article><h3>Roteiro de aula</h3><p>Apresente a trilha, execute um exemplo, libere os desafios e finalize com discussão no mural.</p></article>
+        <article><h3>Avaliação formativa</h3><p>Observe XP, desafios concluídos e participação no mural para identificar alunos que precisam de apoio.</p></article>
+        <article><h3>Próxima evolução</h3><p>Conectar este frontend a Firebase, Supabase ou API própria para login real, turmas, relatórios e dashboard do professor.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
