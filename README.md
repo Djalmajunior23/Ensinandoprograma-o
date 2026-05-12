@@ -1,60 +1,22 @@
-# 🚀 Portal Interativo de Programação — Prof. Djalma
+# Portal Interativo de Programação — Prof. Djalma
 
-Portal educacional interativo desenvolvido para apoiar alunos iniciantes no aprendizado de **Lógica de Programação**, **Pseudolinguagem**, **C#** e **Java**.
+Portal educacional estático para alunos praticarem lógica de programação, pseudolinguagem, desafios, missões, ranking local e acompanhamento de XP.
 
-O objetivo do projeto é oferecer um ambiente simples, visual e gamificado, permitindo que os alunos estudem conceitos fundamentais de programação, executem pseudocódigos, resolvam desafios e acompanhem seu progresso.
+## Recursos
 
----
+- Dashboard do aluno
+- Perfil salvo no navegador
+- Trilhas de aprendizagem
+- Missões com XP
+- Laboratório de pseudolinguagem
+- Central de desafios
+- Ranking local com LocalStorage
+- Mural de avisos
+- Tema claro/escuro
+- Página 404 personalizada
+- Arquivo `.htaccess` para hospedagem Apache/HostGator
 
-## 📌 Sobre o projeto
-
-Este portal foi criado com foco em turmas iniciantes de programação, especialmente alunos do curso técnico em Desenvolvimento de Sistemas.
-
-A proposta é transformar o estudo de lógica em uma experiência mais prática, interativa e motivadora, com recursos como:
-
-- Trilhas de aprendizagem;
-- Módulos progressivos;
-- Editor de pseudolinguagem;
-- Execução simulada de algoritmos;
-- Desafios práticos;
-- Sistema de XP;
-- Progresso salvo no navegador;
-- Ranking local;
-- Mural de avisos;
-- Laboratório livre de código;
-- Página 404 personalizada.
-
----
-
-## 🧠 Conteúdos abordados
-
-O portal trabalha os seguintes temas:
-
-1. Lógica e pseudocódigo;
-2. Variáveis e tipos de dados;
-3. Entrada e saída de dados;
-4. Estruturas condicionais;
-5. Estruturas de repetição;
-6. Vetores;
-7. Funções e métodos;
-8. Comparação entre Pseudolinguagem, C# e Java.
-
----
-
-## 🛠️ Tecnologias utilizadas
-
-O projeto foi desenvolvido com tecnologias web simples, sem necessidade de backend:
-
-- HTML5;
-- CSS3;
-- JavaScript puro;
-- LocalStorage;
-- GitHub Pages;
-- HostGator/cPanel.
-
----
-
-## 📁 Estrutura do projeto
+## Estrutura
 
 ```txt
 portal-interativo-prof-djalma/
@@ -70,3 +32,36 @@ portal-interativo-prof-djalma/
 ├── data/
 │   └── content.js
 └── assets/
+```
+
+## Como publicar no GitHub
+
+```bash
+git init
+git add .
+git commit -m "feat: cria portal interativo de programação"
+git branch -M main
+git remote add origin https://github.com/SEU_USUARIO/portal-interativo-prof-djalma.git
+git push -u origin main
+```
+
+## Como publicar no GitHub Pages
+
+1. Envie os arquivos para o repositório.
+2. Acesse **Settings > Pages**.
+3. Em **Branch**, selecione `main` e `/root`.
+4. Clique em **Save**.
+
+## Como publicar no HostGator
+
+Envie todos os arquivos para a pasta `public_html`.
+
+## Próximas melhorias sugeridas
+
+- Login real com Firebase
+- Painel do professor
+- Banco de dados de alunos e turmas
+- Ranking por turma
+- Relatórios de desempenho
+- Correção automática com IA
+- Importação de desafios via JSON

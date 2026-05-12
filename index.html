@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portal Interativo de Programação do Prof. Djalma para alunos iniciantes em lógica, pseudolinguagem, C# e Java." />
+  <meta name="author" content="Prof. Djalma Batista Barbosa Junior" />
+  <title>Portal Interativo de Programação | Prof. Djalma</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="hero">
+    <nav class="navbar">
+      <div class="brand">&lt;/&gt; Portal Prof. Djalma</div>
+      <div class="nav-actions">
+        <button class="btn ghost" onclick="Portal.toggleTheme()">Alternar tema</button>
+        <button class="btn primary" onclick="Portal.openProfile()">Meu perfil</button>
+      </div>
+    </nav>
+    <section class="hero-content">
+      <div>
+        <span class="pill">Curso Técnico em Desenvolvimento de Sistemas</span>
+        <h1>Aprenda programação com missões, desafios e prática interativa</h1>
+        <p>Um ambiente educacional para alunos praticarem lógica, pseudolinguagem, C#, Java e resolução de problemas com acompanhamento de progresso.</p>
+        <div class="hero-buttons">
+          <a class="btn primary" href="#trilhas">Começar meus estudos</a>
+          <a class="btn secondary" href="#laboratorio">Abrir laboratório</a>
+        </div>
+      </div>
+      <div class="student-card">
+        <h2 id="studentName">Olá, estudante!</h2>
+        <p id="studentClass">Cadastre seu nome para personalizar sua jornada.</p>
+        <div class="xp-box"><span id="xpTotal">0</span><small>XP acumulado</small></div>
+        <div class="progress"><div id="progressBar"></div></div>
+        <p class="muted"><span id="completedCount">0</span> missões concluídas</p>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section class="section dashboard" id="dashboard">
+      <div class="section-title">
+        <span>Dashboard</span>
+        <h2>Painel do aluno</h2>
+      </div>
+      <div class="grid cards-4">
+        <article class="stat-card"><strong id="statModules">0</strong><span>Módulos visitados</span></article>
+        <article class="stat-card"><strong id="statChallenges">0</strong><span>Desafios concluídos</span></article>
+        <article class="stat-card"><strong id="statLevel">Iniciante</strong><span>Nível atual</span></article>
+        <article class="stat-card"><strong id="statStreak">1</strong><span>Sequência de estudo</span></article>
+      </div>
+    </section>
+
+    <section class="section" id="trilhas">
+      <div class="section-title">
+        <span>Trilhas</span>
+        <h2>Escolha uma jornada de aprendizagem</h2>
+      </div>
+      <div class="grid cards-3" id="tracksContainer"></div>
+    </section>
+
+    <section class="section" id="missoes">
+      <div class="section-title">
+        <span>Missões</span>
+        <h2>Conquiste XP resolvendo atividades</h2>
+      </div>
+      <div class="mission-list" id="missionsContainer"></div>
+    </section>
+
+    <section class="section lab" id="laboratorio">
+      <div class="section-title">
+        <span>Laboratório</span>
+        <h2>Editor livre de pseudolinguagem</h2>
+      </div>
+      <div class="lab-layout">
+        <div class="editor-panel">
+          <div class="code-head">laboratorio.pseudo</div>
+          <textarea id="labCode" spellcheck="false">ALGORITMO "MeuTeste"
+VAR
+   nome : CARACTERE
+
+INÍCIO
+   nome <- "Aluno SENAI"
+   ESCREVA("Olá, ", nome)
+   ESCREVA("Bem-vindo ao laboratório de programação!")
+FIM</textarea>
+          <div class="toolbar">
+            <button class="btn primary" onclick="Portal.runLab()">Executar</button>
+            <button class="btn ghost" onclick="Portal.resetLab()">Resetar</button>
+          </div>
+        </div>
+        <div class="output-panel">
+          <h3>Saída do programa</h3>
+          <pre id="labOutput">Clique em executar para testar seu algoritmo.</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="desafios">
+      <div class="section-title">
+        <span>Central de desafios</span>
+        <h2>Atividades práticas por nível</h2>
+      </div>
+      <div class="grid cards-3" id="challengesContainer"></div>
+    </section>
+
+    <section class="section" id="ranking">
+      <div class="section-title">
+        <span>Ranking local</span>
+        <h2>Classificação neste navegador</h2>
+      </div>
+      <div class="ranking-box">
+        <table>
+          <thead><tr><th>Posição</th><th>Aluno</th><th>Turma</th><th>XP</th></tr></thead>
+          <tbody id="rankingBody"></tbody>
+        </table>
+        <button class="btn secondary" onclick="Portal.saveRanking()">Salvar minha pontuação</button>
+      </div>
+    </section>
+
+    <section class="section" id="avisos">
+      <div class="section-title">
+        <span>Mural</span>
+        <h2>Avisos do professor</h2>
+      </div>
+      <div class="notice-list" id="noticesContainer"></div>
+    </section>
+  </main>
+
+  <dialog id="profileDialog" class="modal">
+    <form method="dialog" onsubmit="Portal.saveProfile(event)">
+      <h2>Meu perfil</h2>
+      <label>Nome do aluno<input id="profileName" required placeholder="Ex.: Ana Clara" /></label>
+      <label>Turma<input id="profileClass" placeholder="Ex.: DS-01" /></label>
+      <menu>
+        <button class="btn ghost" value="cancel">Cancelar</button>
+        <button class="btn primary" type="submit">Salvar perfil</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <footer>
+    <p>Portal Interativo de Programação — Prof. Djalma Batista Barbosa Junior</p>
+  </footer>
+
+  <script src="data/content.js"></script>
+  <script src="js/pseudo.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
